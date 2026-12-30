@@ -1,133 +1,58 @@
 Space Mining Insurance Pricing
-Actuarial Risk Modeling for Interstellar Mining Operations
 
-Actuarial modeling and risk analysis for interstellar mining insurance using frequency–severity models, Monte Carlo simulation, and capital risk analysis.
+Frequency-severity modeling and Monte Carlo simulation for four lines of space mining insurance.
 
-Project Overview
+Submitted in March 2026 to the Society of Actuaries (SOA) Research Institute's 2026 Student Research Case Study Challenge by The Blues, Whitman College's first team in the challenge. The 2026 challenge received 100 submissions from 65 universities in 19 countries.
 
-This project was developed for the Society of Actuaries (SOA) 2026 Student Research Case Study Challenge: Actuaries in Space – The Pricing Frontier.
+The problem
 
-The objective of the project is to design and price insurance products for Cosmic Quarry Mining Corporation (CQMC), a fictional company operating large-scale mining missions across multiple solar systems.
+Cosmic Quarry Mining Corporation, a fictional company, mines across several solar systems. We designed insurance for four of its risks and modeled what they could cost in a year:
 
-Because space mining involves extreme operational uncertainty, the analysis applies actuarial modeling techniques to estimate potential losses and determine appropriate insurance pricing and capital requirements.
+Equipment failure
+Cargo loss
+Workers' compensation
+Business interruption
+Methods
 
-The project proposes an integrated insurance portfolio covering four major risk areas:
+The analysis uses about 450,000 policy records from the case study dataset, with 20% held out for testing.
 
-Equipment Failure Insurance
+Frequency: negative binomial GLMs with an exposure offset, fitted separately for each line.
+Severity, first pass: lognormal models for equipment failure and business interruption. For cargo loss and workers' compensation, a lognormal or gamma body with a Pareto tail above the 95th percentile.
+Severity, final: gamma GLMs with a log link, using risk drivers such as cargo type, cargo value, route risk, and equipment age.
+Aggregate losses: a 10,000-trial Monte Carlo simulation with Poisson claim counts and gamma claim amounts, summarized by mean, standard deviation, P99 (VaR), and TVaR.
+Results
 
-Cargo Loss Insurance
+Adding risk drivers fixed the largest severity error. The table shows actual / expected severity on the held-out data; 1.00 is a perfect match.
 
-Workers’ Compensation Insurance
+Line	First pass	GLM
+Cargo loss	2.00	1.05
+Workers' compensation	1.79	0.86
+Business interruption	1.02	1.04
+Equipment failure	0.99	1.00
 
-Business Interruption Insurance
+Cargo loss drives the portfolio. It makes up about 94% of simulated average losses. Across all four lines, the simulated mean is $5.59 billion and the P99 is $7.07 billion. These totals cover the held-out claim records used in the simulation, not the full portfolio.
 
-The modeling framework combines frequency–severity loss models, Monte Carlo simulation, and scenario stress testing to estimate expected losses and evaluate extreme tail-risk events.
+Limitations
+The four lines are simulated independently and then added together. The report discusses correlated events such as solar storms, but these notebooks do not model them.
+The report describes how premiums and capital would be set. It does not give final premium or capital amounts.
+Correction to the report: its text names equipment failure and business interruption as the largest exposures. The simulation output shows that cargo loss is the largest.
+Repository
+File	Contents
+Exploratory Analysis.ipynb	Claim distributions, correlation checks, and model selection
+3_building_models ().ipynb	Frequency and severity models, validation, simulation, and risk drivers
+cleaned_datasets-.../cleaned_datasets/	Frequency and severity data for each line (Excel)
 
-Project Objectives
+The notebooks can be read on GitHub with their saved outputs, which are the source of the results above. They do not yet run from start to finish as uploaded:
 
-The primary goals of this project are to:
+The modeling notebook imports EDA.py, a script version of the exploratory notebook that is not included here.
+The uploaded data still has some corrupted labels (for example, Zeta_???5794) and out-of-range values, so it is not the final cleaned version.
+The workers' compensation line is named differently in the frequency and severity data, which stops the simulation step.
 
-Design insurance products for emerging space mining operations
+Tools: Python (pandas, statsmodels, SciPy, scikit-learn, Matplotlib, seaborn) and Google Colab. Cursor AI assisted with coding, and ChatGPT helped identify secondary sources.
 
-Model expected claim frequencies and severities
+Team
+Chris Levy Remesha Ngabo, founder and lead. Founded the team at a college with no actuarial program and recruited its members. Directed the project schedule and team reviews, collaborated on the frequency-severity framework, co-authored the report, and published this repository.
+Dia Dana, modeling. Led the modeling and simulation code, including the Monte Carlo simulation of aggregate losses.
+Ali Abbaka, report. Co-authored the report, kept it clear and well organized, and coordinated meetings.
 
-Estimate aggregate loss distributions across coverage lines
-
-Evaluate catastrophic scenarios such as solar storms and orbital debris collisions
-
-Determine appropriate premium structures and capital reserves
-
-Provide a comprehensive actuarial risk assessment for interstellar mining operations
-
-Methodology
-
-The actuarial analysis follows a frequency–severity modeling framework.
-
-Frequency Modeling
-
-Loss events are modeled using probability distributions derived from historical data in related industries, including:
-
-Satellite insurance markets
-
-Aerospace launch reliability statistics
-
-Terrestrial mining safety data
-
-Severity Modeling
-
-Loss severities reflect the estimated economic value of:
-
-Spacecraft infrastructure
-
-Robotic mining systems
-
-Transported cargo
-
-Operational revenue streams
-
-Monte Carlo Simulation
-
-To capture uncertainty in extreme environments, the model simulates thousands of operational years to generate:
-
-Aggregate loss distributions
-
-Expected loss estimates
-
-Tail risk scenarios (P99 events)
-
-Stress Testing
-
-Extreme risk scenarios were evaluated, including:
-
-Major orbital debris collisions
-
-Solar radiation storms
-
-Launch vehicle failures
-
-System-wide communication disruptions
-
-These events represent low-frequency but high-severity risks common in space operations.
-
-Key Risk Factors Analyzed
-
-The study examines risk exposures across three solar systems.
-
-Solar System	Primary Hazard
-Helionis Cluster	High solar radiation exposure
-Bayesia System	Dense orbital debris fields
-Oryn Delta	Long transport routes
-
-These environmental differences were incorporated into the pricing framework through risk load adjustments.
-
-Tools Used
-
-The modeling and analysis were conducted using:
-
-Python
-
-Monte Carlo simulation techniques
-
-Data analysis and visualization tools
-
-Google Colab for model experimentation
-
-Visualizations were produced to illustrate:
-
-Frequency distribution fits
-
-Severity distributions
-
-Aggregate portfolio loss simulations
-
-Team Acknowledgment
-
-This project was completed as a collaborative effort for the Society of Actuaries 2026 Student Research Case Study Challenge.
-
-I would like to express my sincere gratitude to my teammates Dia and Ali for their dedication and contributions throughout the project.
-
-Dia played a key role in developing the modeling and simulation code that supported the actuarial analysis, including the implementation of the Monte Carlo simulations used to evaluate aggregate loss distributions.
-
-Ali was instrumental in keeping the project organized and ensuring the report remained clear, structured, and polished. He consistently helped maintain the quality of the paper and coordinated our weekly meetings, making sure the team stayed on track and that our work remained neat and well-structured throughout the process.
-
-This project reflects a true team effort, and I am deeply grateful for the collaboration, commitment, and collective problem-solving that allowed us to bring this work together.
+Thank you to Dia and Ali for their dedication throughout the project.
